@@ -1,0 +1,31 @@
+version: '3'
+
+services:
+
+  web:
+    build: ./app
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      - db
+
+    restart: always
+
+  db:
+    image: mysql:8
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydb
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    restart: always
+
+volumes:
+  mysql_data:
